@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import {
   ShieldCheck, CalendarDays, Receipt, UsersRound,
-  ChevronDown, LibraryBig, Settings,
+  ChevronDown, GraduationCap, LibraryBig, Settings,
 } from 'lucide-react';
 import { navSections } from '../app/router.jsx';
 import { useAuth } from '../hooks/useAuth.jsx';
@@ -13,6 +13,7 @@ const ICONS = {
   receipt: Receipt,
   'users-round': UsersRound,
   'library-big': LibraryBig,
+  'graduation-cap': GraduationCap,
   settings: Settings,
 };
 

@@ -20,6 +20,10 @@ const QuoteToolPage = lazy(() => import('../features/financial/QuoteToolPage.jsx
 const SpeakingDetailPage = lazy(() => import('../features/speaking/SpeakingDetailPage.jsx'));
 const SpeakingCreatePage = lazy(() => import('../features/speaking/SpeakingCreatePage.jsx'));
 const TrainingDetailPage = lazy(() => import('../features/trainings/TrainingDetailPage.jsx'));
+const TrainingListPage = lazy(() => import('../features/trainings/TrainingListPage.jsx'));
+const SurveyResponsesPage = lazy(() => import('../features/trainings/SurveyResponsesPage.jsx'));
+const SurveyResponseDetailPage = lazy(() => import('../features/trainings/SurveyResponsesPage.jsx')
+  .then((module) => ({ default: module.SurveyResponseDetailPage })));
 const SessionsPage = lazy(() => import('../features/sessions/SessionsPage.jsx'));
 const SessionDetailPage = lazy(() => import('../features/sessions/SessionDetailPage.jsx'));
 const ResourceLibraryPage = lazy(() => import('../features/resources/ResourceLibraryPage.jsx'));
@@ -39,6 +43,14 @@ export const navSections = [
     children: [
       { label: 'Calendar', path: '/admin/calendar' },
       { label: 'Tasks', path: '/admin/tasks' },
+    ],
+  },
+  {
+    icon: 'graduation-cap',
+    label: 'Training',
+    path: '/admin/trainings',
+    children: [
+      { label: 'Survey Responses', path: '/admin/trainings/survey-responses' },
     ],
   },
   {
@@ -103,7 +115,9 @@ export const routes = [
   { path: '/admin/sessions/:id', element: <SessionDetailPage /> },
   { path: '/admin/resources', element: <ResourceLibraryPage /> },
   { path: '/admin/resources/:category', element: <ResourceLibraryPage /> },
-  { path: '/admin/trainings', element: <Navigate to="/admin/events" replace /> },
+  { path: '/admin/trainings', element: <TrainingListPage /> },
+  { path: '/admin/trainings/survey-responses', element: <SurveyResponsesPage /> },
+  { path: '/admin/trainings/survey-responses/:id', element: <SurveyResponseDetailPage /> },
   { path: '/admin/trainings/:id', element: <TrainingDetailPage /> },
   { path: '/admin/settings', element: <SettingsPage /> },
 ];

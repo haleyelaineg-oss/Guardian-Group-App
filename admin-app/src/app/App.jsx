@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { AuthProvider, useAuth } from '../hooks/useAuth.jsx';
@@ -7,6 +7,8 @@ import AppErrorBoundary from '../components/AppErrorBoundary.jsx';
 import LoadingIndicator from '../components/LoadingIndicator.jsx';
 import LoginPage from '../features/auth/LoginPage.jsx';
 import { routes } from './router.jsx';
+
+const TrainingFeedbackPage = lazy(() => import('../features/trainings/TrainingFeedbackPage.jsx'));
 
 function AuthedShell() {
   const location = useLocation();
@@ -99,8 +101,15 @@ function PortalRedirect() {
 
 export default function App() {
   return (
-    <AuthProvider>
-      <Gate />
-    </AuthProvider>
+    <Routes>
+      <Route path="/training-feedback" element={
+        <AppErrorBoundary>
+          <Suspense fallback={<LoadingIndicator />}>
+            <TrainingFeedbackPage />
+          </Suspense>
+        </AppErrorBoundary>
+      } />
+      <Route path="*" element={<AuthProvider><Gate /></AuthProvider>} />
+    </Routes>
   );
 }

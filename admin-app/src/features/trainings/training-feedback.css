@@ -1,0 +1,117 @@
+.training-feedback-screen {
+  min-height: 100vh;
+  background: var(--gg-off);
+}
+
+.training-feedback-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px max(20px, calc((100% - 680px) / 2));
+  background: var(--gg-dark);
+  color: var(--gg-white);
+  font: 600 20px/1.2 var(--font-display);
+}
+
+.training-feedback-brand img { height: 40px; width: auto; }
+
+.training-feedback {
+  max-width: 720px;
+  margin-inline: auto;
+  padding: clamp(16px, 4vw, 36px) clamp(12px, 3vw, 20px);
+}
+
+.training-feedback-card {
+  padding: clamp(16px, 5vw, 36px);
+  background: var(--gg-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+
+.training-feedback h1 {
+  color: var(--gg-dark);
+  font: 700 clamp(32px, 6vw, 44px)/1.1 var(--font-display);
+  margin-bottom: 12px;
+}
+
+.training-feedback-fields,
+.training-feedback-permission {
+  min-inline-size: 0;
+  border: 0;
+}
+
+.training-feedback-fields {
+  display: grid;
+  gap: 16px;
+  margin-block: 24px;
+  padding-top: 10px;
+}
+
+.training-feedback-fields > legend {
+  font: 700 24px/1.3 var(--font-display);
+  color: var(--gg-dark);
+}
+
+.training-feedback .field-input { font-size: 16px; }
+.training-feedback textarea { resize: vertical; }
+
+.training-feedback-permission {
+  padding: 10px 14px 14px;
+  border: 1px solid var(--gg-pale);
+  border-radius: var(--radius);
+}
+
+.training-feedback-permission p { margin-bottom: 8px; }
+
+.training-feedback-permission > label:not(.field-group) {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 44px;
+  padding-block: 9px;
+  cursor: pointer;
+}
+
+.training-feedback-permission input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  margin-top: 3px;
+  accent-color: var(--gg-dark);
+}
+
+.training-feedback-attribution { margin-top: 12px; }
+.training-feedback-error { color: #962b21; margin-bottom: 12px; }
+
+.training-survey-filters,
+.training-response-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.training-survey-pagination {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.training-response-detail { max-width: 960px; }
+.training-response-detail .view-header { margin-top: 12px; }
+.training-response-summary dt { font-weight: 700; }
+
+.training-response-section {
+  margin-top: 16px;
+  padding: clamp(12px, 3vw, 24px);
+  background: var(--gg-white);
+  border: 1px solid var(--gg-pale);
+  border-radius: var(--radius);
+}
+
+.training-response-section h2 { margin-bottom: 8px; font-family: var(--font-display); }
+.training-response-section h3 { margin-top: 12px; font-size: 16px; }
+.training-response-section p { white-space: pre-wrap; overflow-wrap: anywhere; }
+.training-response-quote { display: grid; gap: 8px; justify-items: start; margin-top: 16px; }
+.training-response-quote .field-group { width: 100%; }
